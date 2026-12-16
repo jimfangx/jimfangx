@@ -292,6 +292,16 @@ else
   git clone https://github.com/NvChad/starter "$HOME/.config/nvim"
   rm -rf "$HOME/.config/nvim/.git"
 fi
+# Use our NvChad fork (github.com/jimfangx/NvChad, submodule NvChad/ in this repo) instead of
+# upstream. Lazy re-clones the plugin when its URL changes, on the sync below
+NVIM_INIT="$HOME/.config/nvim/init.lua"
+if grep -qF '"jimfangx/NvChad"' "$NVIM_INIT" 2>/dev/null; then
+  skip "NvChad fork in $NVIM_INIT"
+elif grep -qF '"NvChad/NvChad"' "$NVIM_INIT" 2>/dev/null; then
+  sed -i 's|"NvChad/NvChad"|"jimfangx/NvChad"|' "$NVIM_INIT"
+else
+  warn "\"NvChad/NvChad\" not found in $NVIM_INIT, not switching to the NvChad fork"
+fi
 NVIM_OPTIONS="$HOME/.config/nvim/lua/options.lua"
 if [ ! -f "$NVIM_OPTIONS" ]; then
   warn "$NVIM_OPTIONS not found (not an NvChad config?), not setting OSC 52 clipboard"
