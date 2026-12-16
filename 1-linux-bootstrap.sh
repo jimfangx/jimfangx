@@ -144,7 +144,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.pixi/bin:$PATH"
 
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
@@ -330,6 +330,16 @@ fi
 # Activate base env in new shells ("auto_activate_base" before conda 25.5)
 "$CONDA_DIR/bin/conda" config --set auto_activate true 2>/dev/null \
   || "$CONDA_DIR/bin/conda" config --set auto_activate_base true
+
+# ===  pixi  ===
+
+log "pixi"
+if [ -x "$HOME/.pixi/bin/pixi" ]; then
+  skip "$HOME/.pixi/bin/pixi (update with: pixi self-update)"
+else
+  # PATH is set in the generated .zshrc section, so don't let the installer edit shell configs
+  curl -fsSL https://pixi.sh/install.sh | PIXI_NO_PATH_UPDATE=1 sh
+fi
 
 # ===  tmux  ===
 
