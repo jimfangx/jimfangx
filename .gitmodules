@@ -1,0 +1,4 @@
+[submodule "NvChad"]
+	path = NvChad
+	url = git@github.com:jimfangx/NvChad.git
+	branch = v2.5
